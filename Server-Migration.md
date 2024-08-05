@@ -103,3 +103,9 @@ Of particular interest:
 
 # Thread Safety
 For a given handler, there will only be 1 call to `clientMessage`, `clientPing`, `clientPong` `clientClose` or `close` at a time. As before, methods on the `conn` interface, including `close()` are thread-safe. 
+
+# websocket.testing
+
+`expectText()` was changed to `expectMessage(type, data)` which is more generic for asserting any type of message
+
+`expectClose()` was added
