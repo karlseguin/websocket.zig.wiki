@@ -104,6 +104,11 @@ Of particular interest:
 # Thread Safety
 For a given handler, there will only be 1 call to `clientMessage`, `clientPing`, `clientPong` `clientClose` or `close` at a time. As before, methods on the `conn` interface, including `close()` are thread-safe. 
 
+# conn.writeClose / conn.close
+Closing used to involve using `conn.writeClose()` (or a variant) and then calling `conn.close()`. And even then, the connection would only be closed at some point after the call was made.
+
+Now `conn.close(opts)` combines everything and will close the connection immediately. Default `opts` are: .`{.code = 1000, .reason = ""}`.
+
 # websocket.testing
 
 `expectText()` was changed to `expectMessage(type, data)` which is more generic for asserting any type of message
